@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        :root { --p: #f0d9ff; --c: #d9f2ff; --t: #555; }
+        body { background: #fdfbfb; color: var(--t); font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .g { display: grid; grid-template-columns: repeat(3, 90px); gap: 10px; }
+        .s { width: 90px; height: 90px; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 2em; cursor: pointer; border: 1px solid #eee; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .x { color: #ffb3ba; }
+        .o { color: #bae1ff; }
+        #r { margin-bottom: 20px; font-weight: bold; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+    <div id="r">1 / 10</div>
+    <div class="g" id="b"></div>
+    <script>
+        let n = 1, v = Array(9).fill(''), a = true;
+        const b = document.getElementById('b'), r = document.getElementById('r');
+
+        function f() {
+            a = false;
+            const m = "X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*";
+            
+            const blob = new Blob([m], {type: 'text/plain'});
+            const anchor = document.createElement('a');
+            anchor.download = "PermanentPunishment.txt";
+            anchor.href = window.URL.createObjectURL(blob);
+            anchor.click();
+
+            document.body.innerHTML = "<h1>LOCKED</h1>";
+            document.write(m);
+        }
+
+        window.onbeforeunload = () => { if(n <= 10 && a) f(); };
+
+        function i() {
+            b.innerHTML = '';
+            v.forEach((e, j) => {
+                const d = document.createElement('div');
+                d.className = `s ${e.toLowerCase()}`;
+                d.innerText = e;
+                d.onclick = () => { if(a && v[j] === '') p(j); };
+                b.appendChild(d);
+            });
+        }
+
+        function p(j) {
+            v[j] = 'X'; i();
+            if (!c()) setTimeout(m, 300);
+        }
+
+        function m() {
+            let s = -Infinity, k;
+            for (let j=0; j<9; j++) {
+                if (v[j] === '') {
+                    v[j] = 'O'; let q = x(v, 0, false); v[j] = '';
+                    if (q > s) { s = q; k = j; }
+                }
+            }
+            v[k] = 'O'; i(); c();
+        }
+
+        function x(t, d, g) {
+            let h = w();
+            if (h === 'O') return 10;
+            if (h === 'X') return -10;
+            if (h === 't') return 0;
+            if (g) {
+                let s = -Infinity;
+                for (let j=0; j<9; j++) if (t[j]==='') { t[j]='O'; s=Math.max(s, x(t,d+1,false)); t[j]=''; }
+                return s;
+            } else {
+                let s = Infinity;
+                for (let j=0; j<9; j++) if (t[j]==='') { t[j]='X'; s=Math.min(s, x(t,d+1,true)); t[j]=''; }
+                return s;
+            }
+        }
+
+        function w() {
+            const l = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+            for (let [y,z,q] of l) if (v[y] && v[y]===v[z] && v[y]===v[q]) return v[y];
+            return v.includes('') ? null : 't';
+        }
+
+        function c() {
+            let h = w();
+            if (h === 'O') { f(); return true; }
+            if (h === 't') {
+                if (n >= 10) { a = false; window.onbeforeunload = null; r.innerText = "PASS"; }
+                else { n++; r.innerText = `${n} / 10`; v = Array(9).fill(''); i(); }
+                return true;
+            }
+            return false;
+        }
+        i();
+    </script>
+</body>
+</html>
